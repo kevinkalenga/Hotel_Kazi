@@ -32,7 +32,7 @@
                       
                      @php 
 
-                        $userId = Auth::guard('auth')->user()->id;
+                        $userId = Auth::guard('web')->user()->id;
 
                         $total_completed_bookings = \App\Models\Booking::where('user_id', $userId)
                             ->where('payment_status', 1)
