@@ -27,7 +27,7 @@
               action="{{ route('checkout.store') }}"
               class="stripe_form require-validation"
               data-cc-on-file="false"
-              data-stripe-publishable-key="{{ config('services.stripe.key') }}">
+               data-stripe-publishable-key="{{ config('services.stripe.key') }}>
             @csrf
 
             <div class="row">
@@ -275,9 +275,11 @@ $(document).ready(function () {
          */
         e.preventDefault(); // on bloque l'envoi classique
         $('#myButton').prop('disabled', true);
-
+         
+       
         // Initialisation de Stripe avec la clé publique
         Stripe.setPublishableKey($form.data('stripe-publishable-key'));
+        
 
         // Création du token Stripe
         Stripe.createToken({

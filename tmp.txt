@@ -135,4 +135,5 @@ return new class extends Migration
         <!-- Blog Area End -->
 
 
-       
+       //:///////////////////////////////////
+       data-stripe-publishable-key="{{ config('services.stripe.key') }}"

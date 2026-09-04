@@ -2,6 +2,8 @@
  
  @section('main')
 
+ 
+
 
      <!-- Inner Banner -->
         <div class="inner-banner inner-bg6">
@@ -27,7 +29,24 @@
                      <div class="col-lg-3">
                         @include('frontend.dashboard.user_menu')
                     </div>
+                      
+                     @php 
 
+                        $userId = Auth::guard('auth')->user()->id;
+
+                        $total_completed_bookings = \App\Models\Booking::where('user_id', $userId)
+                            ->where('payment_status', 1)
+                            ->count();
+
+                        $total_pending_bookings = \App\Models\Booking::where('user_id', $userId)
+                            ->where('payment_status', 0)
+                            ->count();
+
+                        $total_bookings = \App\Models\Booking::where('user_id', $userId)
+                            ->count();
+
+
+                     @endphp
 
                     <div class="col-lg-9">
                         <div class="service-article">
@@ -44,7 +63,7 @@
 <div class="card text-white bg-primary mb-3" style="max-width: 18rem;">
   <div class="card-header">Total Booking</div>
   <div class="card-body">
-   <h1 class="card-title" style="font-size: 45px;">3 Total</h1>
+   <h1 class="card-title" style="font-size: 45px;">{{ $total_bookings }} Total</h1>
     
   </div>
 </div>                   
@@ -54,7 +73,7 @@
 <div class="card text-white bg-warning mb-3" style="max-width: 18rem;">
   <div class="card-header">Pending Booking </div>
   <div class="card-body">
-    <h1 class="card-title" style="font-size: 45px;">3 Pending</h1>
+    <h1 class="card-title" style="font-size: 45px;">{{ $total_pending_bookings }} Pending</h1>
     
   </div>
 </div>                   
@@ -65,7 +84,7 @@
 <div class="card text-white bg-success mb-3" style="max-width: 18rem;">
   <div class="card-header">Complete Booking</div>
   <div class="card-body">
-    <h1 class="card-title" style="font-size: 45px;">3 Complete</h1>
+    <h1 class="card-title" style="font-size: 45px;">{{ $total_completed_bookings }} Complete</h1>
     
   </div>
 </div>                   
