@@ -41,7 +41,7 @@
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link">
+                                    <a href="https://viteetgourmand.fr/" class="nav-link">
                                         Restaurant
                                        
                                     </a>
